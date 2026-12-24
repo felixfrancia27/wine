@@ -110,6 +110,8 @@ struct wine_driver
 
 void ObReferenceObject( void *obj );
 
+LONG driver_entry_watch_handler( EXCEPTION_POINTERS *ptrs );
+
 void pnp_manager_start(void);
 void pnp_manager_stop_driver( struct wine_driver *driver );
 void pnp_manager_stop(void);

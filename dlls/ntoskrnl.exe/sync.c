@@ -325,7 +325,7 @@ static struct _OBJECT_TYPE event_type = {
     create_event_object
 };
 
-POBJECT_TYPE ExEventObjectType = &event_type;
+__attribute__((section(".wdata"))) POBJECT_TYPE ExEventObjectType = &event_type;
 
 /***********************************************************************
  *           IoCreateSynchronizationEvent (NTOSKRNL.EXE.@)

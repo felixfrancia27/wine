@@ -475,6 +475,8 @@ LONG CALLBACK vectored_handler( EXCEPTION_POINTERS *ptrs )
 
 WINE_DEFAULT_DEBUG_CHANNEL(int);
 
+extern LONG driver_entry_watch_handler( EXCEPTION_POINTERS *ptrs );
+
 #define REX_B   1
 #define REX_X   2
 #define REX_R   4
@@ -926,6 +928,9 @@ LONG CALLBACK vectored_handler( EXCEPTION_POINTERS *ptrs )
 {
     EXCEPTION_RECORD *record = ptrs->ExceptionRecord;
     CONTEXT *context = ptrs->ContextRecord;
+
+    if (driver_entry_watch_handler( ptrs ) == EXCEPTION_CONTINUE_EXECUTION)
+        return EXCEPTION_CONTINUE_EXECUTION;
 
     if (record->ExceptionCode == EXCEPTION_PRIV_INSTRUCTION ||
         (record->ExceptionCode == EXCEPTION_ACCESS_VIOLATION &&
